@@ -1,4 +1,4 @@
-import { createServerClient } from "@supabase/ssr";
+﻿import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function middleware(request: NextRequest) {
@@ -9,11 +9,15 @@ export async function middleware(request: NextRequest) {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
       cookies: {
-        getAll() { return request.cookies.getAll(); },
+        getAll() {
+          return request.cookies.getAll();
+        },
         setAll(cookiesToSet) {
           cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
           response = NextResponse.next({ request });
-          cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+          cookiesToSet.forEach(({ name, value, options }) =>
+            response.cookies.set(name, value, options)
+          );
         },
       },
     }
@@ -22,13 +26,46 @@ export async function middleware(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
 
   if (request.nextUrl.pathname.startsWith("/admin")) {
-    if (!user) return NextResponse.redirect(new URL("/login?redirect=/admin", request.url));
-    const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).single();
-    if (!profile || !["admin", "staff"].includes(profile.role)) {
-      return NextResponse.redirect(new URL("/?error=unauthorized", request.url));
+    if (!user) {
+      return NextResponse.redirect(new URL("/login?redirect=/admin", request.url));
+    }
+
+    let role: string | null = null;
+
+    if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/profiles?id=eq.${user.id}&select=role`,
+        {
+          headers: {
+            apikey: process.env.SUPABASE_SERVICE_ROLE_KEY,
+            Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
+          },
+          cache: "no-store",
+        }
+      );
+      if (res.ok) {
+        const rows = (await res.json()) as { role?: string }[];
+        role = rows[0]?.role ?? null;
+      }
+    } else {
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .maybeSingle();
+      role = profile?.role ?? null;
+    }
+
+    if (!role || !["admin", "staff"].includes(role)) {
+      return NextResponse.redirect(
+        new URL(`/?error=unauthorized&role=${encodeURIComponent(role || "none")}`, request.url)
+      );
     }
   }
+
   return response;
 }
 
-export const config = { matcher: ["/admin/:path*"] };
+export const config = {
+  matcher: ["/admin/:path*"],
+};
