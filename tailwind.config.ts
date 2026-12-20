@@ -1,21 +1,31 @@
-﻿import type { Config } from "tailwindcss";
+import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
-        ivory: { 50: "#FDFBF7", 100: "#FAF7F2", 200: "#F2ECE1", 300: "#E5DBC9" },
-        purple: { deep: "#3B0764", royal: "#4C1D95", plum: "#2E054E", soft: "#F5F0FA" },
-        gold: { DEFAULT: "#C9A227", light: "#E5C76B", dark: "#9A7B16", muted: "#F7F1DC" },
+        porcelain: "#F6F9FC",
+        frost: "#FFFFFF",
+        glacier: "#EDF3FA",
+        "sky-wash": "#E2ECF7",
+        sapphire: "#0A192F",
+        "deep-navy": "#0F294A",
+        cobalt: "#2563EB",
+        "ice-blue": "#60A5FA",
+        steel: "#475569",
+        ink: "#0F172A",
+        ivory: { 50: "#FFFFFF", 100: "#F6F9FC", 200: "#EDF3FA", 300: "#E2ECF7" },
+        purple: { deep: "#0A192F", royal: "#2563EB", plum: "#0F294A", soft: "#EDF3FA" },
+        gold: { DEFAULT: "#60A5FA", light: "#DBEAFE", dark: "#2563EB", muted: "#EFF6FF" },
       },
       fontFamily: {
         serif: ["var(--font-cormorant)", "Georgia", "serif"],
         sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        card: "0 10px 30px -10px rgba(59, 7, 100, 0.08)",
-        gold: "0 8px 24px -6px rgba(201, 162, 39, 0.35)",
+        card: "0 8px 24px -16px rgba(15, 41, 74, 0.18)",
+        gold: "0 8px 24px -12px rgba(37, 99, 235, 0.25)",
       },
       animation: { "fade-up": "fadeUp 0.5s ease-out forwards" },
       keyframes: {
