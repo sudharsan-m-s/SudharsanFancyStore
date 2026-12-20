@@ -31,6 +31,7 @@ export async function middleware(request: NextRequest) {
     }
 
     let role: string | null = null;
+    let statusCode = 0;
 
     if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
       const res = await fetch(
@@ -43,11 +44,13 @@ export async function middleware(request: NextRequest) {
           cache: "no-store",
         }
       );
+      statusCode = res.status;
       if (res.ok) {
         const rows = (await res.json()) as { role?: string }[];
         role = rows[0]?.role ?? null;
       }
     } else {
+      statusCode = -1;
       const { data: profile } = await supabase
         .from("profiles")
         .select("role")
@@ -58,7 +61,10 @@ export async function middleware(request: NextRequest) {
 
     if (!role || !["admin", "staff"].includes(role)) {
       return NextResponse.redirect(
-        new URL(`/?error=unauthorized&role=${encodeURIComponent(role || "none")}`, request.url)
+        new URL(
+          `/?error=unauthorized&role=${encodeURIComponent(role || "none")}&status=${statusCode}&uid=${user.id}`,
+          request.url
+        )
       );
     }
   }
