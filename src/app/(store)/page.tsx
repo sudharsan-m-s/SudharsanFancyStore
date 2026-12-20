@@ -37,135 +37,94 @@ export default async function HomePage() {
   const categoryList = (categories || []) as Category[];
 
   return (
-    <div>
-      <section className="relative overflow-hidden bg-gradient-to-br from-purple-plum via-purple-deep to-purple-royal text-ivory-50">
-        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#E5C76B_1px,transparent_1px)] [background-size:24px_24px]" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 lg:grid-cols-2 lg:py-24">
-          <div className="space-y-6 animate-fade-up">
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-widest text-gold-light uppercase">
-              <Sparkles size={14} /> Established Retail Landmark • 2,000+ Treasures
+    <div className="bg-porcelain text-ink">
+      <section className="relative isolate overflow-hidden border-b border-sapphire/10 bg-[radial-gradient(ellipse_at_75%_20%,#E2ECF7_0%,transparent_42%),linear-gradient(135deg,#F6F9FC_0%,#FFFFFF_65%)]">
+        <div className="pointer-events-none absolute -right-24 top-10 h-96 w-96 rounded-full border border-cobalt/10" />
+        <div className="pointer-events-none absolute -right-10 top-24 h-64 w-64 rounded-full border border-cobalt/10" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 sm:py-20 lg:grid-cols-[1.05fr_.95fr] lg:py-28">
+          <div className="max-w-2xl animate-fade-up">
+            <span className="inline-flex items-center gap-2 rounded-full border border-sapphire/15 bg-white/75 px-4 py-2 text-[10px] font-bold uppercase tracking-[.24em] text-cobalt shadow-sm">
+              <Sparkles size={13} /> The art of thoughtful gifting
             </span>
-            <h1 className="font-serif text-4xl font-bold leading-tight sm:text-6xl">
-              Timeless Fancy, Beauty &amp; <span className="text-gold-light">Heritage Decor</span>
+            <h1 className="mt-7 font-serif text-5xl font-medium leading-[.98] tracking-tight text-sapphire sm:text-7xl">
+              Little things.<br /><em className="font-medium text-cobalt">Lasting impressions.</em>
             </h1>
-            <p className="max-w-xl text-base text-ivory-200/90 sm:text-lg">
-              From bridal bangles and boutique cosmetics to handcrafted antique brassware, school essentials,
-              and festive gift hampers—delivered home or ready for express store pickup.
+            <p className="mt-6 max-w-lg text-sm leading-7 text-steel sm:text-base">
+              A considered collection of adornments, beauty essentials, keepsakes and everyday finds, selected to make ordinary moments feel special.
             </p>
-            <div className="flex flex-wrap gap-4 pt-2">
-              <Link href="/shop" className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-bold text-purple-plum shadow-gold transition hover:bg-gold-light">
-                Explore Catalogue <ArrowRight size={16} />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/shop" className="inline-flex items-center gap-3 rounded-full bg-sapphire px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-cobalt">
+                Explore the collection <ArrowRight size={15} />
               </Link>
-              <Link href="/shop?flag=offer" className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-7 py-3.5 text-sm font-semibold text-ivory-50 transition hover:bg-white/10">
-                Festive Offers
-              </Link>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-4">
-              <Link href="/shop?category=fancy-accessories" className="block rounded-2xl border border-gold/30 bg-white/10 p-6 backdrop-blur-sm transition hover:bg-white/15">
-                <p className="font-serif text-2xl font-bold text-gold-light">Bridal &amp; Fancy</p>
-                <p className="mt-1 text-xs text-ivory-200">Statement jhumkas, bangles &amp; hair adornments</p>
-              </Link>
-              <Link href="/shop?category=antiques-decor" className="block rounded-2xl border border-gold/30 bg-white/10 p-6 backdrop-blur-sm transition hover:bg-white/15">
-                <p className="font-serif text-2xl font-bold text-gold-light">Antiques</p>
-                <p className="mt-1 text-xs text-ivory-200">Pure brass diyas &amp; vintage tabletop accents</p>
+              <Link href="/shop?flag=offer" className="inline-flex items-center gap-2 rounded-full border border-sapphire/20 bg-white/70 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-sapphire transition hover:border-cobalt hover:text-cobalt">
+                Discover offers
               </Link>
             </div>
-            <div className="mt-8 space-y-4">
-              <Link href="/shop?category=cosmetics-beauty" className="block rounded-2xl border border-gold/30 bg-white/10 p-6 backdrop-blur-sm transition hover:bg-white/15">
-                <p className="font-serif text-2xl font-bold text-gold-light">Cosmetics</p>
-                <p className="mt-1 text-xs text-ivory-200">Authentic beauty, fragrances &amp; skincare</p>
-              </Link>
-              <Link href="/shop?category=gifts-curios" className="block rounded-2xl border border-gold/30 bg-white/10 p-6 backdrop-blur-sm transition hover:bg-white/15">
-                <p className="font-serif text-2xl font-bold text-gold-light">Gifts &amp; Art</p>
-                <p className="mt-1 text-xs text-ivory-200">Stationery, school kits &amp; bespoke hampers</p>
-              </Link>
+            <div className="mt-12 flex flex-wrap gap-x-6 gap-y-3 border-t border-sapphire/10 pt-5 text-[11px] font-semibold uppercase tracking-[.16em] text-steel">
+              <span>01 / Accessories</span><span>02 / Beauty</span><span>03 / Keepsakes</span>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="border-b border-gold/20 bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-6 py-6 md:grid-cols-4">
-          <div className="flex items-center gap-3 text-sm font-medium text-slate-700"><ShieldCheck className="shrink-0 text-purple-deep" /> 100% Authentic Retail Stock</div>
-          <div className="flex items-center gap-3 text-sm font-medium text-slate-700"><Truck className="shrink-0 text-purple-deep" /> Cash on Delivery Available</div>
-          <div className="flex items-center gap-3 text-sm font-medium text-slate-700"><Store className="shrink-0 text-purple-deep" /> 1-Hour Express Store Pickup</div>
-          <div className="flex items-center gap-3 text-sm font-medium text-slate-700"><Tag className="shrink-0 text-purple-deep" /> GST Billed Fair Pricing</div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 py-14">
-        <div className="mb-8 flex items-end justify-between">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-gold-dark">Departments</p>
-            <h2 className="font-serif text-3xl font-bold text-purple-deep">Shop by Category</h2>
-          </div>
-          <Link href="/shop" className="text-sm font-semibold text-purple-deep hover:underline">View Full Catalogue →</Link>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {categoryList.map((cat) => (
-            <Link key={cat.id} href={`/shop?category=${cat.slug}`} className="group rounded-2xl border border-gold/25 bg-white p-5 shadow-card transition hover:-translate-y-1 hover:border-purple-deep">
-              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-purple-soft font-serif text-xl font-bold text-purple-deep group-hover:bg-purple-deep group-hover:text-gold-light">
-                {cat.name[0]}
+          <div className="grid min-h-[430px] grid-cols-2 grid-rows-2 gap-3 sm:gap-4">
+            <Link href="/shop?category=fancy-accessories" className="group relative row-span-2 flex flex-col justify-between overflow-hidden rounded-[2rem] border border-sapphire/10 bg-[#E2ECF7] p-6 sm:p-8">
+              <span className="text-[10px] font-bold uppercase tracking-[.2em] text-cobalt">01 / Signature edit</span>
+              <div className="relative">
+                <div className="mb-5 flex h-28 w-28 items-center justify-center rounded-full border border-cobalt/20 bg-white/60 text-5xl text-sapphire transition duration-500 group-hover:rotate-6 group-hover:scale-105">✳</div>
+                <h2 className="font-serif text-3xl leading-none text-sapphire sm:text-4xl">Fancy<br />Accessories</h2>
+                <p className="mt-3 max-w-[190px] text-xs leading-5 text-steel">Finishing touches for every version of you.</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold text-cobalt">Explore edit <ArrowRight size={14}/></span>
               </div>
-              <h3 className="font-serif text-lg font-bold text-slate-900">{cat.name}</h3>
-              <p className="mt-1 text-xs text-slate-500 line-clamp-2">{cat.description}</p>
             </Link>
-          ))}
+            <Link href="/shop?category=cosmetics-beauty" className="group flex flex-col justify-between rounded-[2rem] border border-sapphire/10 bg-white p-5 transition hover:-translate-y-1 hover:border-cobalt/30 sm:p-6">
+              <span className="text-[10px] font-bold uppercase tracking-[.18em] text-steel">02 / Beauty</span>
+              <div><span className="text-3xl text-cobalt">◌</span><h3 className="mt-4 font-serif text-2xl text-sapphire">Cosmetics</h3><p className="mt-1 text-xs text-steel">Everyday rituals, elevated.</p></div>
+            </Link>
+            <Link href="/shop?category=antiques-decor" className="group flex flex-col justify-between rounded-[2rem] border border-sapphire/10 bg-sapphire p-5 text-white transition hover:-translate-y-1 sm:p-6">
+              <span className="text-[10px] font-bold uppercase tracking-[.18em] text-sky-200">03 / Objects</span>
+              <div><span className="text-3xl text-sky-200">◇</span><h3 className="mt-4 font-serif text-2xl">Antiques</h3><p className="mt-1 text-xs text-slate-300">Character in every detail.</p></div>
+            </Link>
+          </div>
+        </div>
+        <div className="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-3 border-t border-sapphire/10 px-6 py-5 text-[10px] font-semibold uppercase tracking-[.16em] text-steel">
+          <span className="flex items-center gap-2"><ShieldCheck size={14} className="text-cobalt"/> Authentic retail stock</span>
+          <span className="flex items-center gap-2"><Truck size={14} className="text-cobalt"/> Delivery & store pickup</span>
+          <span className="flex items-center gap-2"><Store size={14} className="text-cobalt"/> A local retail landmark</span>
+          <span className="flex items-center gap-2"><Tag size={14} className="text-cobalt"/> GST billed pricing</span>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-col items-center justify-between gap-6 rounded-3xl bg-gradient-to-r from-purple-deep to-purple-royal p-8 text-ivory-50 md:flex-row md:p-12">
-          <div>
-            <span className="rounded-full bg-gold px-3 py-1 text-xs font-bold text-purple-plum">SPECIAL OFFERS</span>
-            <h3 className="mt-3 font-serif text-3xl font-bold">Festive Gift Hampers &amp; Bridal Combos</h3>
-            <p className="mt-1 text-sm text-ivory-200">Save up to 25% on curated cosmetic sets, brass lamps &amp; return gifts.</p>
-          </div>
-          <Link href="/shop?flag=offer" className="shrink-0 rounded-full bg-gold px-7 py-3 text-sm font-bold text-purple-plum hover:bg-gold-light">
-            Shop Special Offers
+      <section className="mx-auto max-w-7xl px-6 py-16 sm:py-20">
+        <div className="mb-8 flex items-end justify-between gap-4">
+          <div><p className="text-[10px] font-bold uppercase tracking-[.22em] text-cobalt">Explore the store</p><h2 className="mt-2 font-serif text-4xl text-sapphire sm:text-5xl">A place for every little thing.</h2></div>
+          <Link href="/shop" className="hidden items-center gap-2 pb-2 text-xs font-bold text-cobalt sm:flex">All departments <ArrowRight size={14}/></Link>
+        </div>
+        <div className="grid gap-3 md:grid-cols-4 md:grid-rows-2">
+          <Link href="/shop?category=stationery-school" className="group flex min-h-52 flex-col justify-between rounded-[1.75rem] border border-sapphire/10 bg-[#EDF3FA] p-6 transition hover:bg-[#E2ECF7] md:col-span-2 md:row-span-2 md:min-h-[430px] md:p-9">
+            <span className="text-[10px] font-bold uppercase tracking-[.2em] text-cobalt">The everyday edit / 01</span>
+            <div><span className="text-4xl text-sapphire">✎</span><h3 className="mt-5 font-serif text-4xl text-sapphire">Stationery<br/> & essentials</h3><p className="mt-3 max-w-xs text-sm leading-6 text-steel">Useful objects, thoughtful details and little sparks of inspiration.</p><span className="mt-6 inline-flex items-center gap-2 text-xs font-bold text-cobalt">Browse collection <ArrowRight size={14}/></span></div>
           </Link>
+          <Link href="/shop?category=cosmetics-beauty" className="flex min-h-48 flex-col justify-between rounded-[1.75rem] border border-sapphire/10 bg-white p-6 transition hover:-translate-y-1 hover:border-cobalt/30"><span className="text-[10px] font-bold uppercase tracking-[.2em] text-steel">02 / Beauty</span><div><h3 className="font-serif text-2xl text-sapphire">Cosmetics</h3><span className="mt-2 text-xs text-cobalt">Discover more ↗</span></div></Link>
+          <Link href="/shop?category=antiques-decor" className="flex min-h-48 flex-col justify-between rounded-[1.75rem] border border-sapphire/10 bg-[#E2ECF7] p-6 transition hover:-translate-y-1"><span className="text-[10px] font-bold uppercase tracking-[.2em] text-steel">03 / Heritage</span><div><h3 className="font-serif text-2xl text-sapphire">Antiques</h3><span className="mt-2 text-xs text-cobalt">Discover more ↗</span></div></Link>
+          <Link href="/shop?category=fancy-accessories" className="flex min-h-48 flex-col justify-between rounded-[1.75rem] border border-sapphire/10 bg-sapphire p-6 text-white transition hover:-translate-y-1"><span className="text-[10px] font-bold uppercase tracking-[.2em] text-sky-200">04 / Adornment</span><div><h3 className="font-serif text-2xl">Fancy accessories</h3><span className="mt-2 text-xs text-sky-200">Discover more ↗</span></div></Link>
+          <Link href="/shop?category=gifts-curios" className="flex min-h-48 flex-col justify-between rounded-[1.75rem] border border-sapphire/10 bg-white p-6 transition hover:-translate-y-1 hover:border-cobalt/30"><span className="text-[10px] font-bold uppercase tracking-[.2em] text-steel">05 / Giving</span><div><h3 className="font-serif text-2xl text-sapphire">Gifts & curios</h3><span className="mt-2 text-xs text-cobalt">Discover more ↗</span></div></Link>
         </div>
       </section>
 
-      {sections.length > 0 ? (
-        sections.map((sec) => (
-          <section key={sec.title} className="mx-auto max-w-7xl px-6 py-12">
-            <div className="mb-7 flex items-end justify-between">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-gold-dark">{sec.subtitle}</p>
-                <h2 className="font-serif text-3xl font-bold text-purple-deep">{sec.title}</h2>
-              </div>
-              <Link href={sec.href} className="text-sm font-semibold text-purple-deep hover:underline">See All →</Link>
-            </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {sec.items.map((p: Product) => <ProductCard key={p.id} product={p} />)}
-            </div>
-          </section>
-        ))
-      ) : latestList.length > 0 ? (
-        <section className="mx-auto max-w-7xl px-6 py-12">
-          <div className="mb-7 flex items-end justify-between">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-gold-dark">Store Showcase</p>
-              <h2 className="font-serif text-3xl font-bold text-purple-deep">Latest Products</h2>
-            </div>
-            <Link href="/shop" className="text-sm font-semibold text-purple-deep hover:underline">Browse All →</Link>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {latestList.map((p: Product) => <ProductCard key={p.id} product={p} />)}
-          </div>
+      <section className="mx-auto max-w-7xl px-6 pb-4">
+        <div className="relative overflow-hidden rounded-[2rem] bg-sapphire px-7 py-9 text-white sm:flex sm:items-center sm:justify-between sm:px-12 sm:py-11">
+          <div className="pointer-events-none absolute -right-8 -top-24 h-72 w-72 rounded-full border border-white/10"/><div className="relative"><span className="text-[10px] font-bold uppercase tracking-[.24em] text-sky-200">A little something extra</span><h3 className="mt-3 font-serif text-3xl sm:text-4xl">Festive finds, thoughtfully priced.</h3><p className="mt-2 text-sm text-slate-300">Explore curated offers across gifts, beauty and accessories.</p></div>
+          <Link href="/shop?flag=offer" className="relative mt-6 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-sapphire transition hover:bg-sky-100 sm:mt-0">Shop special offers <ArrowRight size={14}/></Link>
+        </div>
+      </section>
+
+      {sections.length > 0 ? sections.map((sec) => (
+        <section key={sec.title} className="mx-auto max-w-7xl px-6 py-14">
+          <div className="mb-8 flex items-end justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[.22em] text-cobalt">{sec.subtitle}</p><h2 className="mt-2 font-serif text-4xl text-sapphire">{sec.title}</h2></div><Link href={sec.href} className="text-xs font-bold text-cobalt">View collection →</Link></div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{sec.items.map((p: Product) => <ProductCard key={p.id} product={p} />)}</div>
         </section>
+      )) : latestList.length > 0 ? (
+        <section className="mx-auto max-w-7xl px-6 py-14"><div className="mb-8"><p className="text-[10px] font-bold uppercase tracking-[.22em] text-cobalt">Store showcase</p><h2 className="mt-2 font-serif text-4xl text-sapphire">Latest arrivals</h2></div><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{latestList.map((p: Product) => <ProductCard key={p.id} product={p} />)}</div></section>
       ) : (
-        <section className="mx-auto max-w-7xl px-6 py-12">
-          <div className="rounded-3xl border border-gold/30 bg-white p-10 text-center shadow-card">
-            <h2 className="font-serif text-2xl font-bold text-purple-deep">Catalogue Ready for Products</h2>
-            <p className="mt-2 text-sm text-slate-600">Sign in as Admin and add products or upload CSV inventory in /admin/inventory.</p>
-            <Link href="/shop" className="mt-5 inline-block rounded-full bg-purple-deep px-6 py-2.5 text-sm font-semibold text-gold-light">Open Catalogue</Link>
-          </div>
-        </section>
+        <section className="mx-auto max-w-7xl px-6 py-14"><div className="rounded-[2rem] border border-sapphire/10 bg-white p-12 text-center"><h2 className="font-serif text-3xl text-sapphire">A collection is taking shape.</h2><p className="mt-2 text-sm text-steel">Sign in as Admin to add products or upload CSV inventory.</p><Link href="/shop" className="mt-6 inline-flex rounded-full bg-sapphire px-6 py-3 text-xs font-bold text-white">Explore catalogue</Link></div></section>
       )}
     </div>
   );
