@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Sparkles, ShieldCheck, Truck, Store, Tag } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import ProductCard from "@/components/store/ProductCard";
-import { Category, Product } from "@/types/database";
+import { Product } from "@/types/database";
 
 export const dynamic = "force-dynamic";
 
@@ -34,7 +34,6 @@ export default async function HomePage() {
   ].filter((s) => s.items.length > 0);
 
   const latestList = (latest || []) as Product[];
-  const categoryList = (categories || []) as Category[];
 
   return (
     <div className="bg-porcelain text-ink">
