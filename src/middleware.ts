@@ -31,26 +31,24 @@ export async function middleware(request: NextRequest) {
     }
 
     let role: string | null = null;
-    let statusCode = 0;
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-    if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    if (serviceKey) {
+      const headers: Record<string, string> = { apikey: serviceKey };
+      if (serviceKey.startsWith("eyJ")) {
+        headers.Authorization = `Bearer ${serviceKey}`;
+      }
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/profiles?id=eq.${user.id}&select=role`,
-        {
-          headers: {
-            apikey: process.env.SUPABASE_SERVICE_ROLE_KEY,
-            Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
-          },
-          cache: "no-store",
-        }
+        { headers, cache: "no-store" }
       );
-      statusCode = res.status;
       if (res.ok) {
         const rows = (await res.json()) as { role?: string }[];
         role = rows[0]?.role ?? null;
       }
-    } else {
-      statusCode = -1;
+    }
+
+    if (!role) {
       const { data: profile } = await supabase
         .from("profiles")
         .select("role")
@@ -60,12 +58,7 @@ export async function middleware(request: NextRequest) {
     }
 
     if (!role || !["admin", "staff"].includes(role)) {
-      return NextResponse.redirect(
-        new URL(
-          `/?error=unauthorized&role=${encodeURIComponent(role || "none")}&status=${statusCode}&uid=${user.id}`,
-          request.url
-        )
-      );
+      return NextResponse.redirect(new URL("/?error=unauthorized", request.url));
     }
   }
 
