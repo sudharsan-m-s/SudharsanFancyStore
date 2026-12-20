@@ -11,14 +11,12 @@ export default async function HomePage() {
   const supabase = createServerSupabaseClient();
 
   const [
-    { data: categories },
     { data: featured },
     { data: newArrivals },
     { data: bestSellers },
     { data: offers },
     { data: latest },
   ] = await Promise.all([
-    supabase.from("categories").select("*").eq("is_active", true).order("display_order"),
     supabase.from("products").select("*, category:categories(*)").eq("is_active", true).eq("is_featured", true).limit(4),
     supabase.from("products").select("*, category:categories(*)").eq("is_active", true).eq("is_new_arrival", true).limit(4),
     supabase.from("products").select("*, category:categories(*)").eq("is_active", true).eq("is_best_seller", true).limit(4),
