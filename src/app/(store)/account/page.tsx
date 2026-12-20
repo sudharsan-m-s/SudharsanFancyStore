@@ -5,47 +5,83 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { User, LogOut, Package, Heart, ShieldCheck, Save } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { Order } from "@/types/database";
 import { formatINR } from "@/lib/utils";
+
+interface AccountOrderSummary {
+  id: string;
+  order_number: string;
+  created_at: string;
+  total_amount: number;
+  order_status: string;
+}
 
 export default function AccountPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
   const [role, setRole] = useState("customer");
   const [userId, setUserId] = useState<string | null>(null);
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState({ line1: "", city: "", pincode: "" });
-  const [orders, setOrders] = useState<Order[]>([]);
+  const [orders, setOrders] = useState<AccountOrderSummary[]>([]);
 
   useEffect(() => {
-    const supabase = createClient();
-    supabase.auth.getUser().then(async ({ data: { user } }) => {
-      if (!user) { router.push("/login"); return; }
-      setUserId(user.id);
-      setEmail(user.email || "");
+    let active = true;
+    const loadAccount = async () => {
+      const supabase = createClient();
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        const user = session?.user ?? (await supabase.auth.getUser()).data.user;
 
-      const [{ data: profile }, ordersRes] = await Promise.all([
-        supabase.from("profiles").select("*").eq("id", user.id).single(),
-        fetch("/api/orders").then((r) => r.json()),
-      ]);
+        if (!user) {
+          router.replace("/login?redirect=/account");
+          return;
+        }
+        if (!active) return;
 
-      if (profile) {
-        setRole(profile.role);
-        setFullName(profile.full_name || "");
-        setPhone(profile.phone || "");
-        setAddress({
-          line1: profile.default_address?.line1 || "",
-          city: profile.default_address?.city || "",
-          pincode: profile.default_address?.pincode || "",
-        });
+        setUserId(user.id);
+        setEmail(user.email || "");
+
+        const [{ data: profile }, { data: recentOrders }] = await Promise.all([
+          supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
+          supabase
+            .from("orders")
+            .select("id, order_number, created_at, total_amount, order_status")
+            .eq("user_id", user.id)
+            .order("created_at", { ascending: false })
+            .limit(5),
+        ]);
+
+        if (!active) return;
+
+        if (profile) {
+          setRole(profile.role || "customer");
+          setFullName(profile.full_name || "");
+          setPhone(profile.phone || "");
+          setAddress({
+            line1: profile.default_address?.line1 || "",
+            city: profile.default_address?.city || "",
+            pincode: profile.default_address?.pincode || "",
+          });
+        }
+        setOrders((recentOrders || []) as AccountOrderSummary[]);
+      } catch (err: unknown) {
+        if (active) {
+          setErrorMsg(err instanceof Error ? err.message : "Could not load account details.");
+        }
+      } finally {
+        if (active) setLoading(false);
       }
-      setOrders(ordersRes.orders || []);
-      setLoading(false);
-    });
+    };
+
+    loadAccount();
+    return () => {
+      active = false;
+    };
   }, [router]);
 
   const handleSaveProfile = async (e: React.FormEvent) => {
@@ -53,13 +89,21 @@ export default function AccountPage() {
     if (!userId) return;
     setSaving(true);
     setMsg("");
+    setErrorMsg("");
+
     const supabase = createClient();
-    const { error } = await supabase
-      .from("profiles")
-      .update({ full_name: fullName, phone, default_address: address, updated_at: new Date().toISOString() })
-      .eq("id", userId);
+    const { error } = await supabase.from("profiles").upsert({
+      id: userId,
+      email,
+      full_name: fullName,
+      phone,
+      default_address: address,
+      updated_at: new Date().toISOString(),
+    });
+
     setSaving(false);
-    setMsg(error ? error.message : "Profile & default delivery address updated.");
+    if (error) setErrorMsg(error.message);
+    else setMsg("Profile & default delivery address updated.");
   };
 
   const handleSignOut = async () => {
@@ -69,7 +113,17 @@ export default function AccountPage() {
     router.refresh();
   };
 
-  if (loading) return <div className="mx-auto max-w-5xl p-12 text-center">Loading your account...</div>;
+  if (loading) {
+    return (
+      <div className="mx-auto max-w-5xl space-y-6 px-6 py-12">
+        <div className="h-16 animate-pulse rounded-2xl bg-ivory-200" />
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div className="h-80 animate-pulse rounded-2xl bg-ivory-200" />
+          <div className="h-80 animate-pulse rounded-2xl bg-ivory-200" />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-6 py-12">
@@ -89,6 +143,8 @@ export default function AccountPage() {
           <button onClick={handleSignOut} className="flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-4 py-2 text-xs font-semibold text-red-700"><LogOut size={15} /> Sign Out</button>
         </div>
       </div>
+
+      {errorMsg && <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">{errorMsg}</div>}
 
       <div className="grid gap-8 lg:grid-cols-2">
         <form onSubmit={handleSaveProfile} className="space-y-4 rounded-2xl border border-gold/25 bg-white p-6 shadow-card">
@@ -115,7 +171,7 @@ export default function AccountPage() {
             <div className="py-10 text-center text-sm text-slate-500"><Package className="mx-auto mb-2 text-slate-400" size={28} />You have not placed any orders yet.</div>
           ) : (
             <div className="divide-y divide-slate-100">
-              {orders.slice(0, 5).map((o) => (
+              {orders.map((o) => (
                 <div key={o.id} className="flex items-center justify-between py-3 text-sm">
                   <div>
                     <p className="font-bold text-purple-deep">{o.order_number}</p>
