@@ -46,14 +46,14 @@ export default function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <Link href={`/product/${product.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-gold/20 bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:border-gold/50">
-      <div className="relative aspect-square overflow-hidden bg-ivory-200">
+    <Link href={`/product/${product.slug}`} className="group flex flex-col overflow-hidden rounded-[1.5rem] border border-sapphire/10 bg-white transition duration-300 hover:-translate-y-1 hover:border-cobalt/30">
+      <div className="relative aspect-square overflow-hidden bg-glacier">
         <SafeImage src={product.images?.[0]} alt={product.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
 
         <div className="absolute left-3 top-3 flex flex-col gap-1.5">
-          {discount > 0 && <span className="rounded-full bg-purple-deep px-2.5 py-0.5 text-[11px] font-bold text-gold-light">{discount}% OFF</span>}
+          {discount > 0 && <span className="rounded-full bg-sapphire px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-white">{discount}% OFF</span>}
           {product.is_new_arrival && (
-            <span className="flex items-center gap-1 rounded-full bg-gold px-2.5 py-0.5 text-[11px] font-bold text-purple-plum"><Sparkles size={10} /> NEW</span>
+            <span className="flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-cobalt ring-1 ring-cobalt/15"><Sparkles size={10} /> NEW</span>
           )}
         </div>
 
@@ -61,7 +61,7 @@ export default function ProductCard({ product }: { product: Product }) {
           onClick={handleWishlist}
           aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
           className={`absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full shadow-sm transition ${
-            liked ? "bg-purple-deep text-gold-light" : "bg-white/90 text-slate-600 hover:text-purple-deep"
+            liked ? "bg-sapphire text-white" : "bg-white/85 text-slate-600 shadow-sm backdrop-blur-md hover:text-cobalt"
           }`}
         >
           <Heart size={15} className={liked ? "fill-current" : ""} />
@@ -76,21 +76,21 @@ export default function ProductCard({ product }: { product: Product }) {
 
       <div className="flex flex-1 flex-col justify-between p-4">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-gold-dark">{product.category?.name || "Curated Collection"}</p>
-          <h3 className="mt-1 line-clamp-2 font-serif text-lg font-semibold leading-snug text-slate-900 group-hover:text-purple-deep">{product.name}</h3>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-cobalt">{product.category?.name || "Curated Collection"}</p>
+          <h3 className="mt-1 line-clamp-2 font-sans text-sm font-semibold leading-6 text-ink group-hover:text-cobalt">{product.name}</h3>
         </div>
 
         <div className="mt-4 flex items-end justify-between gap-2">
           <div>
             <div className="flex items-baseline gap-2">
-              <span className="text-base font-bold text-purple-deep">{formatINR(Number(product.selling_price))}</span>
+              <span className="tabular-nums text-base font-bold text-sapphire">{formatINR(Number(product.selling_price))}</span>
               {product.mrp > product.selling_price && <span className="text-xs text-slate-400 line-through">{formatINR(Number(product.mrp))}</span>}
             </div>
             <p className="text-[11px] text-slate-500">
               {outOfStock ? "Currently unavailable" : product.stock_quantity <= product.low_stock_threshold ? `Only ${product.stock_quantity} left` : "In Stock"}
             </p>
           </div>
-          <button onClick={handleQuickAdd} disabled={outOfStock} className="flex h-9 w-9 items-center justify-center rounded-full bg-purple-soft text-purple-deep transition hover:bg-purple-deep hover:text-gold-light disabled:opacity-40" title="Add to bag">
+          <button onClick={handleQuickAdd} disabled={outOfStock} className="flex h-9 w-9 items-center justify-center rounded-full bg-glacier text-cobalt transition hover:bg-cobalt hover:text-white disabled:opacity-40" title="Add to bag">
             <ShoppingBag size={16} />
           </button>
         </div>
