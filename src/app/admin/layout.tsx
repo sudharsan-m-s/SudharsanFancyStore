@@ -26,18 +26,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   };
 
   return (
-    <div className="flex min-h-screen bg-ivory-100">
-      <aside className="no-print hidden w-64 flex-col justify-between bg-purple-plum text-ivory-100 lg:flex">
+    <div className="flex min-h-screen bg-porcelain">
+      <aside className="no-print hidden w-64 flex-col justify-between bg-sapphire text-white lg:flex">
         <div>
           <div className="border-b border-white/10 p-6">
-            <h2 className="font-serif text-2xl font-bold text-gold-light">SUDHARSAN</h2>
-            <p className="text-[10px] tracking-[0.25em] text-ivory-300 uppercase">Store Command Center</p>
+            <h2 className="font-serif text-2xl font-bold text-sky-200">SUDHARSAN</h2>
+            <p className="text-[10px] tracking-[0.25em] text-slate-300 uppercase">Store Command Center</p>
           </div>
           <nav className="space-y-1 p-4">
             {NAV_ITEMS.map((item) => {
               const active = pathname === item.href;
               return (
-                <Link key={item.href} href={item.href} className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${active ? "bg-gold font-bold text-purple-plum" : "text-ivory-200 hover:bg-white/10"}`}>
+                <Link key={item.href} href={item.href} className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${active ? "bg-ice-blue font-bold text-sapphire" : "text-slate-200 hover:bg-white/10"}`}>
                   <item.icon size={18} />
                   {item.label}
                 </Link>
@@ -47,7 +47,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
 
         <div className="space-y-2 border-t border-white/10 p-4">
-          <Link href="/" className="flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-gold-light hover:bg-white/10">
+          <Link href="/" className="flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-sky-200 hover:bg-white/10">
             <Store size={16} /> View Live Storefront
           </Link>
           <button onClick={handleLogout} className="flex w-full items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-red-300 hover:bg-white/10">
@@ -57,11 +57,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       </aside>
 
       <div className="flex-1 overflow-x-hidden">
-        <div className="no-print flex items-center justify-between border-b border-gold/20 bg-white px-4 py-3 lg:hidden">
+        <div className="no-print flex items-center justify-between border-b border-sapphire/10 bg-white px-4 py-3 lg:hidden">
           <span className="font-serif text-lg font-bold text-purple-deep">SFS Admin</span>
           <div className="flex gap-2 overflow-x-auto text-xs font-semibold">
             {NAV_ITEMS.map((item) => (
-              <Link key={item.href} href={item.href} className="rounded-lg bg-purple-soft px-2.5 py-1 text-purple-deep">{item.label.split(" ")[0]}</Link>
+              <Link key={item.href} href={item.href} className="rounded-lg bg-glacier px-2.5 py-1 text-purple-deep">{item.label.split(" ")[0]}</Link>
             ))}
           </div>
         </div>
