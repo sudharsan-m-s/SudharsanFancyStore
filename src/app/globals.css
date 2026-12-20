@@ -1,14 +1,48 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  --surface: #FFFFFF;
+  --canvas: #F6F9FC;
+  --ink: #0F172A;
+  --muted: #475569;
+  --line: rgba(15, 41, 74, 0.10);
+}
+
 @layer base {
+  html { scroll-behavior: smooth; }
   body {
-    @apply bg-ivory-100 text-slate-900 antialiased selection:bg-purple-deep selection:text-gold-light;
+    @apply bg-porcelain text-ink antialiased;
+    font-feature-settings: "ss01" on;
   }
+  ::selection { background: #DBEAFE; color: #0A192F; }
+  button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+  input, textarea, select {
+    border-color: var(--line);
+    transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #60A5FA;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, .16);
+  }
+  img { color: transparent; }
+}
+
+@layer components {
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  .surface-panel { @apply border border-sapphire/10 bg-white; }
+  .glass-header { @apply border-b border-sapphire/10 bg-white/80 backdrop-blur-xl; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
 @media print {
   .no-print { display: none !important; }
-  body { background: #ffffff !important; }
+  body { background: #ffffff !important; color: #000000 !important; }
+  * { box-shadow: none !important; }
 }
